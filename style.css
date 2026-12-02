@@ -499,6 +499,13 @@ figcaption,
   font-variant-numeric: tabular-nums;
 }
 .package-price span { font-size: 13px; }
+.package-old {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  color: var(--ink-55);
+}
 .package-for {
   margin-top: 12px;
   font-size: 14.5px;
@@ -529,6 +536,35 @@ figcaption,
   padding-top: 20px;
   color: var(--ink-55);
 }
+.promo-note {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 78ch;
+}
+.promo-note b { font-weight: 700; }
+
+.packages-cta {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+}
+.packages-cta span {
+  font-size: 14.5px;
+  color: var(--ink-55);
+}
+.packages-cta span a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+}
+
 .packages-note {
   margin-top: 18px;
   font-family: var(--font-mono);
@@ -1717,6 +1753,7 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
   .cta-row { flex-direction: column; align-items: stretch; }
   .cta-row .btn { width: 100%; }
   .hero-call { font-size: 14px; }
+  .packages-cta .btn { width: 100%; }
   .hero-offer span { display: block; }
   .hero-offer span::before { content: none; }
   /* ИИ-помощник временно скрыт на мобиле: перекрывает контент и работает в демо-режиме */
