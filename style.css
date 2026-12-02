@@ -1961,3 +1961,17 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
 section[id] { scroll-margin-top: 84px; }
 .footer-legal { flex-basis: 100%; max-width: none; margin-top: 4px; }
 .footer-legal a { color: var(--ink-70); }
+.case-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 20px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--line-soft);
+}
+.case-stats div { background: var(--paper); padding: 11px 9px; }
+.case-stats b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.case-stats span { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .04em; color: var(--ink-55); }
+.case-stats-note { margin-top: 7px; font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-55); }
+@media (max-width: 560px) { .case-stats { grid-template-columns: repeat(2, 1fr); } }
