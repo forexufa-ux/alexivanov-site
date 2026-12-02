@@ -1,26 +1,26 @@
 /* ============================================================
-   [Имя Фамилия] — портфолио частного разработчика
-   Основа: тёплая «бумага», чернильный текст, терракота + бирюза.
-   Техно-блок «Автоконтент-завод» — тёмная панель с анимацией.
+   [РРјСЏ Р¤Р°РјРёР»РёСЏ] вЂ” РїРѕСЂС‚С„РѕР»РёРѕ С‡Р°СЃС‚РЅРѕРіРѕ СЂР°Р·СЂР°Р±РѕС‚С‡РёРєР°
+   РћСЃРЅРѕРІР°: С‚С‘РїР»Р°СЏ В«Р±СѓРјР°РіР°В», С‡РµСЂРЅРёР»СЊРЅС‹Р№ С‚РµРєСЃС‚, С‚РµСЂСЂР°РєРѕС‚Р° + Р±РёСЂСЋР·Р°.
+   РўРµС…РЅРѕ-Р±Р»РѕРє В«РђРІС‚РѕРєРѕРЅС‚РµРЅС‚-Р·Р°РІРѕРґВ» вЂ” С‚С‘РјРЅР°СЏ РїР°РЅРµР»СЊ СЃ Р°РЅРёРјР°С†РёРµР№.
    ============================================================ */
 
 :root {
-  --paper: #f6f3ec;        /* тёплая бумага */
-  --paper-2: #fdfbf6;      /* карточки */
-  --ink: #1d1b17;         /* тёплый чёрный */
+  --paper: #f6f3ec;        /* С‚С‘РїР»Р°СЏ Р±СѓРјР°РіР° */
+  --paper-2: #fdfbf6;      /* РєР°СЂС‚РѕС‡РєРё */
+  --ink: #1d1b17;         /* С‚С‘РїР»С‹Р№ С‡С‘СЂРЅС‹Р№ */
   --ink-70: rgba(29, 27, 23, .72);
   --ink-55: rgba(29, 27, 23, .55);
   --line: rgba(29, 27, 23, .16);
   --line-soft: rgba(29, 27, 23, .09);
-  --accent: #b4471f;      /* жжёная терракота */
+  --accent: #b4471f;      /* Р¶Р¶С‘РЅР°СЏ С‚РµСЂСЂР°РєРѕС‚Р° */
   --accent-deep: #933816;
   --accent-soft: rgba(180, 71, 31, .08);
-  --amber: #d98a3d;       /* янтарь для градиентов и тёмной секции */
-  --teal: #2f7f76;        /* бирюза: позиции, графики, боты */
+  --amber: #d98a3d;       /* СЏРЅС‚Р°СЂСЊ РґР»СЏ РіСЂР°РґРёРµРЅС‚РѕРІ Рё С‚С‘РјРЅРѕР№ СЃРµРєС†РёРё */
+  --teal: #2f7f76;        /* Р±РёСЂСЋР·Р°: РїРѕР·РёС†РёРё, РіСЂР°С„РёРєРё, Р±РѕС‚С‹ */
   --teal-deep: #23615b;
   --teal-soft: rgba(47, 127, 118, .09);
 
-  /* тёмная техно-секция */
+  /* С‚С‘РјРЅР°СЏ С‚РµС…РЅРѕ-СЃРµРєС†РёСЏ */
   --dark: #16181d;
   --dark-2: #1e2127;
   --dark-3: #262a33;
@@ -38,7 +38,7 @@
   --header-h: 64px;
 }
 
-/* ---------- база ---------- */
+/* ---------- Р±Р°Р·Р° ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -84,7 +84,7 @@ b, strong { font-weight: 600; }
   padding-inline: clamp(20px, 5vw, 48px);
 }
 
-/* градиентный текст (терракота → янтарь) */
+/* РіСЂР°РґРёРµРЅС‚РЅС‹Р№ С‚РµРєСЃС‚ (С‚РµСЂСЂР°РєРѕС‚Р° в†’ СЏРЅС‚Р°СЂСЊ) */
 .grad-text {
   background: linear-gradient(94deg, var(--accent-deep) 10%, var(--accent) 45%, var(--amber) 95%);
   -webkit-background-clip: text;
@@ -92,7 +92,7 @@ b, strong { font-weight: 600; }
   color: transparent;
 }
 
-/* моноширинные подписи-«ярлыки» */
+/* РјРѕРЅРѕС€РёСЂРёРЅРЅС‹Рµ РїРѕРґРїРёСЃРё-В«СЏСЂР»С‹РєРёВ» */
 .eyebrow,
 .section-num,
 .facts,
@@ -110,7 +110,7 @@ figcaption,
   letter-spacing: .06em;
 }
 
-/* ---------- шапка ---------- */
+/* ---------- С€Р°РїРєР° ---------- */
 
 .site-header {
   position: sticky;
@@ -190,7 +190,7 @@ figcaption,
 }
 .site-nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
-/* ---------- кнопки ---------- */
+/* ---------- РєРЅРѕРїРєРё ---------- */
 
 .btn {
   display: inline-flex;
@@ -229,14 +229,14 @@ figcaption,
 
 .btn-sm { padding: 9px 16px; font-size: 14px; }
 
-/* ---------- хиро ---------- */
+/* ---------- С…РёСЂРѕ ---------- */
 
 .hero {
   position: relative;
   padding: clamp(64px, 11vw, 128px) 0 clamp(56px, 8vw, 96px);
   overflow: hidden;
 }
-/* миллиметровка: точечная сетка, гаснет к краям */
+/* РјРёР»Р»РёРјРµС‚СЂРѕРІРєР°: С‚РѕС‡РµС‡РЅР°СЏ СЃРµС‚РєР°, РіР°СЃРЅРµС‚ Рє РєСЂР°СЏРј */
 .hero::before {
   content: "";
   position: absolute;
@@ -247,7 +247,7 @@ figcaption,
           mask-image: radial-gradient(ellipse 75% 65% at 42% 30%, #000 15%, transparent 78%);
   pointer-events: none;
 }
-/* тёплый свет и бирюзовый контр-свет — глубина вместо плоской бумаги */
+/* С‚С‘РїР»С‹Р№ СЃРІРµС‚ Рё Р±РёСЂСЋР·РѕРІС‹Р№ РєРѕРЅС‚СЂ-СЃРІРµС‚ вЂ” РіР»СѓР±РёРЅР° РІРјРµСЃС‚Рѕ РїР»РѕСЃРєРѕР№ Р±СѓРјР°РіРё */
 .hero::after {
   content: "";
   position: absolute;
@@ -285,6 +285,32 @@ figcaption,
 }
 .lead b { color: var(--ink); }
 
+.hero-offer {
+  margin: 24px 0 0;
+  font-size: clamp(19px, 2.1vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-70);
+}
+.hero-offer b {
+  font-weight: 800;
+  color: var(--accent-deep);
+  white-space: nowrap;
+}
+.hero-offer span::before { content: " · "; }
+.hero-call {
+  margin-top: 16px;
+  font-size: 14.5px;
+  color: var(--ink-55);
+}
+.hero-call a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+}
+.hero-call a:hover { border-bottom-color: var(--ink); }
+
 .cta-row {
   margin-top: 34px;
   display: flex;
@@ -318,9 +344,11 @@ figcaption,
   color: var(--ink);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
-/* ---------- секции ---------- */
+/* ---------- СЃРµРєС†РёРё ---------- */
 
 .section { border-top: 1px solid var(--line); }
 .section {
@@ -352,7 +380,7 @@ figcaption,
   color: var(--ink-70);
 }
 
-/* ---------- оффер ---------- */
+/* ---------- РѕС„С„РµСЂ ---------- */
 
 .offer-intro {
   max-width: 68ch;
@@ -409,7 +437,7 @@ figcaption,
   to { stroke-dashoffset: -14; }
 }
 
-/* на узких экранах схемы не сжимаем в кашу, а даём листать вбок */
+/* РЅР° СѓР·РєРёС… СЌРєСЂР°РЅР°С… СЃС…РµРјС‹ РЅРµ СЃР¶РёРјР°РµРј РІ РєР°С€Сѓ, Р° РґР°С‘Рј Р»РёСЃС‚Р°С‚СЊ РІР±РѕРє */
 .pipe-scroll { min-width: 0; }
 
 @media (max-width: 760px) {
@@ -421,7 +449,7 @@ figcaption,
   .pipe-scroll svg { min-width: 700px; }
 }
 
-/* пакеты */
+/* РїР°РєРµС‚С‹ */
 .packages {
   margin-top: clamp(40px, 6vw, 64px);
   display: grid;
@@ -509,7 +537,7 @@ figcaption,
 }
 
 /* ============================================================
-   ТЁМНАЯ ТЕХНО-СЕКЦИЯ: автоконтент-завод
+   РўРЃРњРќРђРЇ РўР•РҐРќРћ-РЎР•РљР¦РРЇ: Р°РІС‚РѕРєРѕРЅС‚РµРЅС‚-Р·Р°РІРѕРґ
    ============================================================ */
 
 .factory {
@@ -572,7 +600,7 @@ figcaption,
   color: var(--on-dark-50);
 }
 
-/* карточки завода */
+/* РєР°СЂС‚РѕС‡РєРё Р·Р°РІРѕРґР° */
 .factory-cards {
   margin-top: clamp(32px, 5vw, 52px);
   display: grid;
@@ -617,14 +645,14 @@ figcaption,
   position: relative;
 }
 .f-card li::before {
-  content: "—";
+  content: "вЂ”";
   position: absolute;
   left: 0;
   color: var(--amber);
   font-family: var(--font-mono);
 }
 
-/* мини-график позиций */
+/* РјРёРЅРё-РіСЂР°С„РёРє РїРѕР·РёС†РёР№ */
 .chart-box { margin-top: 14px; }
 .chart-svg { width: 100%; height: auto; display: block; }
 .chart-grid line { stroke: rgba(240, 237, 229, .1); stroke-width: 1; }
@@ -659,7 +687,7 @@ figcaption,
 @keyframes drawline { to { stroke-dashoffset: 0; } }
 @keyframes fadein { to { opacity: 1; } }
 
-/* мокап отчёта в telegram */
+/* РјРѕРєР°Рї РѕС‚С‡С‘С‚Р° РІ telegram */
 .tg-mock {
   margin-top: 14px;
   background: var(--dark-3);
@@ -719,7 +747,7 @@ figcaption,
 }
 .factory-note b { color: var(--amber); font-weight: 600; }
 
-/* GEO/AEO: нейропоиск */
+/* GEO/AEO: РЅРµР№СЂРѕРїРѕРёСЃРє */
 .geo-block {
   margin-top: clamp(32px, 5vw, 52px);
   display: grid;
@@ -756,7 +784,7 @@ figcaption,
   position: relative;
 }
 .geo-list li::before {
-  content: "—";
+  content: "вЂ”";
   position: absolute;
   left: 0;
   color: var(--teal-bright);
@@ -854,7 +882,7 @@ figcaption,
   .geo-block { grid-template-columns: 1fr; }
 }
 
-/* ---------- кейсы ---------- */
+/* ---------- РєРµР№СЃС‹ ---------- */
 
 .draft-note {
   display: inline-flex;
@@ -992,7 +1020,7 @@ figcaption,
 .case-link span { transition: transform .15s ease; }
 .case-link:hover span { transform: translateX(3px); }
 
-/* лента остальных проектов */
+/* Р»РµРЅС‚Р° РѕСЃС‚Р°Р»СЊРЅС‹С… РїСЂРѕРµРєС‚РѕРІ */
 .strip-wrap { margin-top: clamp(56px, 7vw, 88px); }
 .strip-title {
   font-size: 19px;
@@ -1049,7 +1077,7 @@ figcaption,
   font-size: 14px;
 }
 
-/* ---------- доп. услуги ---------- */
+/* ---------- РґРѕРї. СѓСЃР»СѓРіРё ---------- */
 
 .extras {
   display: grid;
@@ -1083,7 +1111,7 @@ figcaption,
   position: relative;
 }
 .extra li::before {
-  content: "—";
+  content: "вЂ”";
   position: absolute;
   left: 0;
   color: var(--teal);
@@ -1097,7 +1125,7 @@ figcaption,
 }
 .extra-price b { color: var(--ink); font-weight: 600; }
 
-/* ---------- шаги ---------- */
+/* ---------- С€Р°РіРё ---------- */
 
 .steps {
   display: grid;
@@ -1130,9 +1158,9 @@ figcaption,
   color: var(--accent-deep);
   font-size: 12px;
 }
-.step-term::before { content: "срок: "; color: var(--ink-55); }
+.step-term::before { content: "СЃСЂРѕРє: "; color: var(--ink-55); }
 
-/* ---------- обо мне ---------- */
+/* ---------- РѕР±Рѕ РјРЅРµ ---------- */
 
 .about-grid {
   display: grid;
@@ -1147,7 +1175,7 @@ figcaption,
   height: auto;
   aspect-ratio: 5 / 6;
   object-fit: cover;
-  object-position: 50% 14%;   /* держим лицо в кадре */
+  object-position: 50% 14%;   /* РґРµСЂР¶РёРј Р»РёС†Рѕ РІ РєР°РґСЂРµ */
   border: 1px solid var(--line);
 }
 .photo-border { fill: none; stroke: var(--line); stroke-width: 1; }
@@ -1235,7 +1263,7 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
   font-size: 15.5px;
 }
 
-/* ---------- контакты ---------- */
+/* ---------- РєРѕРЅС‚Р°РєС‚С‹ ---------- */
 
 .section-contacts {
   background:
@@ -1283,7 +1311,7 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
 .contact-tg { border-color: var(--accent); border-width: 2px; }
 .contact-tg:hover { background: var(--accent); }
 
-/* ---------- подвал ---------- */
+/* ---------- РїРѕРґРІР°Р» ---------- */
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -1314,7 +1342,7 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
 }
 .footer-nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
-/* ---------- бриф-квиз ---------- */
+/* ---------- Р±СЂРёС„-РєРІРёР· ---------- */
 
 .quiz-wrap {
   margin-top: clamp(28px, 4vw, 40px);
@@ -1482,7 +1510,7 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
   color: var(--ink-55);
 }
 
-/* ---------- ИИ-помощник ---------- */
+/* ---------- РР-РїРѕРјРѕС‰РЅРёРє ---------- */
 
 .ai-fab {
   position: fixed;
@@ -1638,7 +1666,7 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
   .ai-fab { right: 14px; bottom: 14px; padding: 12px 15px; font-size: 13.5px; }
 }
 
-/* ---------- появление при скролле (только с JS) ---------- */
+/* ---------- РїРѕСЏРІР»РµРЅРёРµ РїСЂРё СЃРєСЂРѕР»Р»Рµ (С‚РѕР»СЊРєРѕ СЃ JS) ---------- */
 
 .js .reveal {
   opacity: 0;
@@ -1660,7 +1688,7 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
   .factory .reveal.in .chart-dot { animation: none; opacity: 1; }
 }
 
-/* ---------- адаптив ---------- */
+/* ---------- Р°РґР°РїС‚РёРІ ---------- */
 
 @media (max-width: 960px) {
   .packages { grid-template-columns: 1fr; }
@@ -1683,4 +1711,15 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
   .facts { gap: 4px 24px; }
   .flow-node text,
   .fp-node text { font-size: 15px; }
+}
+
+@media (max-width: 560px) {
+  .cta-row { flex-direction: column; align-items: stretch; }
+  .cta-row .btn { width: 100%; }
+  .hero-call { font-size: 14px; }
+  .hero-offer span { display: block; }
+  .hero-offer span::before { content: none; }
+  /* ИИ-помощник временно скрыт на мобиле: перекрывает контент и работает в демо-режиме */
+  .ai-fab { display: none; }
+  .ai-panel { display: none; }
 }
