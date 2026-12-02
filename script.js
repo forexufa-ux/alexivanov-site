@@ -344,7 +344,7 @@ var AI_CFG = {
     var t = text.toLowerCase();
     var msg = '';
     if (/цен|стоит|сколько|стоимост|бюджет|деньг|руб/.test(t)) {
-      msg = 'Стартовые пакеты (цены запуска, первым трём клиентам):\n— «Лендинг» — 19 900 ₽, срок 1 день;\n— «Сайт под ключ» — 29 900 ₽, 3–5 дней;\n— «Сайт + контент-завод» — 59 000 ₽, ~2 недели;\n— завод отдельно — 24 900 ₽/мес (4–8 статей, позиции, отчёты в Telegram).\nЕщё делаю ботов от 24 900 ₽ и веб-сервисы от 49 000 ₽. Точную цену назову после короткого разговора о задаче — и она фиксируется.';
+      msg = 'Стартовые пакеты (цены запуска, первым трём клиентам):\n— «Лендинг» — 19 900 ₽, срок 1 день;\n— «Сайт под ключ» — 29 900 ₽, 3–5 дней;\n— «Сайт + завод» — 39 900 ₽, ~2 недели;\n— завод отдельно — 24 900 ₽/мес (4–8 статей, позиции, отчёты в Telegram).\nЕщё делаю ботов от 7 000 ₽ и веб-сервисы от 49 000 ₽. Точную цену назову после короткого разговора о задаче — и она фиксируется.';
     } else if (/завод|контент|стать|движок|seo|пози|продвиже/.test(t)) {
       msg = 'Автоконтент-завод — это конвейер: статьи по поисковым запросам генерируются сами, но каждую я вычитаю перед публикацией (сырой ИИ-текст в индекс не идёт — за это пессимизируют). Завод сам отслеживает позиции, шлёт вам отчёты в Telegram каждую неделю и по желанию репостит статьи в Дзен и VK. Сайт начинает приносить заявки из поиска через 3–6 месяцев.';
     } else if (/geo|aeo|нейропо|chatgpt|чгпт|гпт|перпл|алис|нейросет/.test(t)) {
@@ -416,4 +416,157 @@ var AI_CFG = {
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') send();
   });
+})();
+
+/* ================== КОНСТРУКТОР СМЕТЫ ================== */
+(function () {
+  var root = document.getElementById('builder');
+  if (!root) return;
+
+  var BASES = {
+    landing: { name: 'Лендинг', price: 19900 },
+    site: { name: 'Сайт', price: 29900 }
+  };
+  var ADDONS = {
+    ai: { name: 'ИИ-помощник', price: 5000 },
+    bot: { name: 'Telegram/MAX-бот', price: 7000 },
+    metrika: { name: 'Метрика и цели', price: 3000 },
+    copy: { name: 'Копирайтинг, 5 статей', price: 7500 }
+  };
+
+  var bases = root.querySelectorAll('input[name="builderBase"]');
+  var addons = root.querySelectorAll('input[name="builderAddon"]');
+  var listEl = document.getElementById('builderList');
+  var sumEl = document.getElementById('builderSum');
+  var discRow = document.getElementById('builderDiscountRow');
+  var pctEl = document.getElementById('builderPct');
+  var discEl = document.getElementById('builderDiscount');
+  var totalEl = document.getElementById('builderTotal');
+  var cta = document.getElementById('builderCta');
+
+  var modal = document.getElementById('briefModal');
+  var backdrop = document.getElementById('briefBackdrop');
+  var closeBtn = document.getElementById('briefClose');
+  var configEl = document.getElementById('briefConfig');
+  var taskEl = document.getElementById('briefTask');
+  var whenEl = document.getElementById('briefWhen');
+  var contactEl = document.getElementById('briefContact');
+  var consentEl = document.getElementById('briefConsent');
+  var sendBtn = document.getElementById('briefSend');
+  var hintEl = document.getElementById('briefHint');
+
+  function money(n) {
+    return n.toLocaleString('ru-RU') + ' ₽';
+  }
+  function pctFor(count) {
+    if (count >= 4) return 15;
+    if (count >= 3) return 10;
+    if (count >= 2) return 5;
+    return 0;
+  }
+  function read() {
+    var baseId = 'landing';
+    bases.forEach(function (b) { if (b.checked) baseId = b.value; });
+    var sel = [];
+    addons.forEach(function (a) { if (a.checked) sel.push(a.value); });
+    var base = BASES[baseId];
+    var addonsSum = 0;
+    sel.forEach(function (id) { addonsSum += ADDONS[id].price; });
+    var pct = pctFor(sel.length);
+    var disc = Math.round(addonsSum * pct / 100);
+    return {
+      baseId: baseId,
+      base: base,
+      sel: sel,
+      addonsSum: addonsSum,
+      pct: pct,
+      disc: disc,
+      sum: base.price + addonsSum,
+      total: base.price + addonsSum - disc
+    };
+  }
+  function render() {
+    var s = read();
+    var html = '<li><span>' + s.base.name + '</span><span>' + money(s.base.price) + '</span></li>';
+    s.sel.forEach(function (id) {
+      html += '<li><span>' + ADDONS[id].name + '</span><span>' + money(ADDONS[id].price) + '</span></li>';
+    });
+    listEl.innerHTML = html;
+    sumEl.textContent = money(s.sum);
+    discRow.hidden = s.pct === 0;
+    pctEl.textContent = s.pct + '%';
+    discEl.textContent = '−' + money(s.disc);
+    totalEl.textContent = money(s.total);
+  }
+  function configText() {
+    var s = read();
+    var lines = ['Основа: ' + s.base.name + ' — ' + money(s.base.price)];
+    s.sel.forEach(function (id) { lines.push(ADDONS[id].name + ' — ' + money(ADDONS[id].price)); });
+    lines.push('Сумма: ' + money(s.sum));
+    if (s.pct) lines.push('Скидка ' + s.pct + '%: −' + money(s.disc));
+    lines.push('Итого: ' + money(s.total));
+    return lines.join('\n');
+  }
+  function openModal() {
+    configEl.textContent = configText();
+    hintEl.hidden = true;
+    hintEl.classList.remove('err');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { taskEl.focus(); }, 60);
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function buildMessage() {
+    var s = read();
+    var parts = ['Здравствуйте! Собрал набор на сайте:'];
+    parts.push('— Основа: ' + s.base.name + ' — ' + money(s.base.price));
+    s.sel.forEach(function (id) { parts.push('— ' + ADDONS[id].name + ' — ' + money(ADDONS[id].price)); });
+    parts.push('');
+    parts.push('Сумма: ' + money(s.sum));
+    if (s.pct) parts.push('Скидка ' + s.pct + '%: −' + money(s.disc));
+    parts.push('Итого: ' + money(s.total));
+    var task = taskEl.value.trim();
+    if (task) { parts.push(''); parts.push('Задача: ' + task); }
+    parts.push('Срок: ' + whenEl.value);
+    var contact = contactEl.value.trim();
+    if (contact) { parts.push('Контакт: ' + contact); }
+    return parts.join('\n');
+  }
+
+  bases.forEach(function (b) { b.addEventListener('change', render); });
+  addons.forEach(function (a) { a.addEventListener('change', render); });
+  cta.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  sendBtn.addEventListener('click', function () {
+    var contact = contactEl.value.trim();
+    if (!contact) {
+      hintEl.hidden = false;
+      hintEl.classList.add('err');
+      hintEl.textContent = 'Оставьте Telegram или телефон — иначе не смогу ответить.';
+      contactEl.focus();
+      return;
+    }
+    if (!consentEl.checked) {
+      hintEl.hidden = false;
+      hintEl.classList.add('err');
+      hintEl.textContent = 'Нужно согласие на обработку данных.';
+      return;
+    }
+    var text = buildMessage();
+    var url = 'https://t.me/alexivanovj?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener');
+    hintEl.hidden = false;
+    hintEl.classList.remove('err');
+    hintEl.textContent = 'Открыл Telegram — осталось нажать «Отправить» в чате.';
+  });
+
+  render();
 })();

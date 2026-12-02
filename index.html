@@ -29,7 +29,7 @@
         <a href="#work">Работы</a>
         <a href="#process">Как работаю</a>
         <a href="#about">Обо мне</a>
-        <a href="#quiz">Бриф</a>
+        <a href="#builder">Смета</a>
       </nav>
       <a class="btn btn-primary btn-sm" href="https://t.me/alexivanovj" target="_blank" rel="noopener">Telegram</a>
     </div>
@@ -134,7 +134,7 @@
             <p class="hit-badge">обычно выбирают</p>
             <p class="package-name">Сайт под ключ</p>
             <p class="package-price"><b>29 900</b> ₽</p>
-            <p class="package-old">обычная цена — 39 900 ₽</p>
+            <p class="package-old">обычная цена — 34 900 ₽</p>
             <p class="package-for">5–7 страниц: услуги, о компании, кейсы, контакты</p>
             <ul>
               <li>структура под 20–40 запросов</li>
@@ -147,15 +147,15 @@
           </article>
 
           <article class="package reveal">
-            <p class="package-name">Сайт + контент-завод</p>
-            <p class="package-price"><b>59 000</b> ₽</p>
-            <p class="package-old">обычная цена — 69 000 ₽</p>
-            <p class="package-for">сайт, который сам публикует статьи и отчитывается</p>
+            <p class="package-name">Сайт + завод</p>
+            <p class="package-price"><b>39 900</b> ₽</p>
+            <p class="package-old">обычная цена — 49 900 ₽</p>
+            <p class="package-for">сайт и конвейер статей: публикует, следит за позициями, отчитывается</p>
             <ul>
-              <li>сайт под ключ</li>
-              <li>10 статей в первые два месяца</li>
+              <li>сайт под ключ (3–5 страниц)</li>
+              <li>10 статей за первые два месяца</li>
               <li>настройка завода под нишу</li>
-              <li>GEO/AEO: сайт цитируют ChatGPT и Алиса</li>
+              <li>дальше — 24 900 ₽/мес, отключается в любой месяц</li>
               <li>поддержка и отчёты 3 месяца</li>
             </ul>
             <p class="package-term">срок: ~2 недели на запуск</p>
@@ -634,29 +634,123 @@
       </div>
     </section>
 
-    <!-- 08 БРИФ-КВИЗ -->
-    <section class="section section-quiz" id="quiz">
+    <!-- 08 КОНСТРУКТОР -->
+    <section class="section section-builder" id="builder">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-num">08 / бриф-квиз</p>
-          <h2>Ответьте на 5 вопросов — уйдёте с готовым брифом</h2>
-          <p class="head-note">Это не скучная форма: бот задаст вопросы по очереди, как в Telegram,
-          и соберёт вашу задачу в структурированный бриф. Точно такой конвейер приёма
-          заявок я встраиваю на сайты клиентов.</p>
+          <p class="section-num">08 / конструктор</p>
+          <h2>Соберите свой сайт</h2>
+          <p class="head-note">Выберите основу и добавьте нужное. Стоимость считается сразу,
+          а чем больше позиций — тем больше скидка. В конце можно оставить задачу
+          и получить смету в Telegram.</p>
         </div>
 
-        <div class="quiz-wrap reveal">
-          <div class="quiz-panel">
-            <div class="quiz-head">
-              <span class="tg-dot"></span>БРИФ-БОТ · АЛЕКСЕЙ ИВАНОВ
-              <span class="quiz-restart" id="quizRestart" role="button" tabindex="0">заново</span>
+        <div class="builder reveal">
+          <div class="builder-main">
+            <div class="builder-group">
+              <p class="builder-label">01 · основа</p>
+              <div class="builder-bases">
+                <label class="b-base">
+                  <input type="radio" name="builderBase" value="landing">
+                  <span class="b-base-body">
+                    <span class="b-base-name">Лендинг</span>
+                    <span class="b-base-desc">1 страница, 6–8 блоков · 1 день</span>
+                    <span class="b-base-price">19 900 ₽</span>
+                  </span>
+                </label>
+                <label class="b-base">
+                  <input type="radio" name="builderBase" value="site" checked>
+                  <span class="b-base-body">
+                    <span class="b-base-name">Сайт</span>
+                    <span class="b-base-desc">5–7 страниц: услуги, о компании, кейсы · 3–5 дней</span>
+                    <span class="b-base-price">29 900 ₽</span>
+                  </span>
+                </label>
+              </div>
             </div>
-            <div class="quiz-body" id="quizBody" aria-live="polite"></div>
+
+            <div class="builder-group">
+              <p class="builder-label">02 · дополнительно</p>
+              <div class="builder-addons">
+                <label class="b-addon">
+                  <input type="checkbox" name="builderAddon" value="ai">
+                  <span class="b-addon-body">
+                    <span class="b-addon-top"><b>ИИ-помощник на сайт</b><span>5 000 ₽</span></span>
+                    <span class="b-addon-desc">Отвечает клиентам 24/7, знает ваши цены и услуги</span>
+                  </span>
+                </label>
+                <label class="b-addon">
+                  <input type="checkbox" name="builderAddon" value="bot">
+                  <span class="b-addon-body">
+                    <span class="b-addon-top"><b>Telegram- или MAX-бот</b><span>7 000 ₽</span></span>
+                    <span class="b-addon-desc">Заявки, запись, напоминания — без администратора</span>
+                  </span>
+                </label>
+                <label class="b-addon">
+                  <input type="checkbox" name="builderAddon" value="metrika">
+                  <span class="b-addon-body">
+                    <span class="b-addon-top"><b>Метрика и цели</b><span>3 000 ₽</span></span>
+                    <span class="b-addon-desc">Видно, откуда заявки и где теряются клиенты</span>
+                  </span>
+                </label>
+                <label class="b-addon">
+                  <input type="checkbox" name="builderAddon" value="copy">
+                  <span class="b-addon-body">
+                    <span class="b-addon-top"><b>Копирайтинг, 5 статей</b><span>7 500 ₽</span></span>
+                    <span class="b-addon-desc">Тексты под поисковые запросы, с редактурой</span>
+                  </span>
+                </label>
+              </div>
+            </div>
           </div>
-          <p class="quiz-note">ответы уйдут только Алексею в Telegram — никаких рассылок и звонков «менеджера»</p>
+
+          <aside class="builder-summary">
+            <p class="builder-sum-label">ваш набор</p>
+            <ul class="builder-list" id="builderList"></ul>
+            <div class="builder-row"><span>сумма</span><b id="builderSum">19 900 ₽</b></div>
+            <div class="builder-row builder-discount" id="builderDiscountRow" hidden>
+              <span>скидка <em id="builderPct">5%</em></span><b id="builderDiscount">−0 ₽</b>
+            </div>
+            <div class="builder-total"><span>итого</span><b id="builderTotal">19 900 ₽</b></div>
+            <button class="btn btn-primary builder-cta" id="builderCta" type="button">Получить смету</button>
+            <p class="builder-note">Цены запуска для первых трёх клиентов. Скидка — на дополнительные услуги.
+            Нужен контент-завод? Возьмите <a href="#offer">флагман «Сайт + завод»</a> — выгоднее, чем по отдельности.</p>
+          </aside>
         </div>
       </div>
     </section>
+
+    <!-- МОДАЛ: СМЕТА + БРИФ -->
+    <div class="brief-modal" id="briefModal" hidden>
+      <div class="brief-backdrop" id="briefBackdrop"></div>
+      <div class="brief-card" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+        <button class="brief-x" id="briefClose" type="button" aria-label="Закрыть">×</button>
+        <p class="builder-label">последний шаг</p>
+        <h3 id="briefTitle">Куда прислать смету</h3>
+        <p class="brief-config" id="briefConfig"></p>
+        <label class="brief-field">Что за бизнес и какая задача?
+          <textarea id="briefTask" rows="3" placeholder="Например: стоматология в Уфе, нужны заявки из поиска"></textarea>
+        </label>
+        <label class="brief-field">Когда нужен сайт?
+          <select id="briefWhen">
+            <option>Как можно быстрее</option>
+            <option>В течение месяца</option>
+            <option>1–3 месяца</option>
+            <option>Пока присматриваюсь</option>
+          </select>
+        </label>
+        <label class="brief-field">Telegram или телефон
+          <input id="briefContact" type="text" placeholder="@логин или +7 …" maxlength="120">
+        </label>
+        <label class="brief-consent">
+          <input type="checkbox" id="briefConsent">
+          <span>Согласен на обработку персональных данных и принимаю
+          <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span>
+        </label>
+        <button class="btn btn-primary brief-send" id="briefSend" type="button">Отправить в Telegram</button>
+        <p class="brief-hint" id="briefHint" hidden></p>
+      </div>
+    </div>
 
     <!-- 09 КОНТАКТЫ -->
     <section class="section section-contacts" id="contact">
@@ -665,8 +759,8 @@
           <p class="section-num">09 / контакты</p>
           <h2>Обсудим вашу задачу?</h2>
         </div>
-        <p class="contacts-lead reveal">Напишите пару слов о задаче — или пришлите бриф из
-        квиза выше, и я сразу вернусь с расчётом. Отвечаю сам, в течение рабочего дня.</p>
+        <p class="contacts-lead reveal">Напишите пару слов о задаче — или соберите смету
+        в конструкторе выше, и я сразу вернусь с расчётом. Отвечаю сам, в течение рабочего дня.</p>
         <div class="contacts-row reveal">
           <a class="contact-btn contact-tg" href="https://t.me/alexivanovj" target="_blank" rel="noopener">
             <b>Telegram</b><span>самый быстрый способ</span>
@@ -692,8 +786,9 @@
         <a href="#factory">Автозавод</a>
         <a href="#work">Работы</a>
         <a href="#process">Как работаю</a>
-        <a href="#quiz">Бриф</a>
+        <a href="#builder">Смета</a>
         <a href="#contact">Контакты</a>
+        <a href="privacy.html">Политика</a>
       </nav>
     </div>
     <!-- Яндекс Метрика: вставьте свой номер счётчика вместо XXXXXXXX
