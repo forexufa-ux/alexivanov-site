@@ -999,6 +999,7 @@ figcaption,
   max-width: 26ch;
   line-height: 1.7;
 }
+.frame-body.has-shot { padding: 0; background: #fff; }
 .frame-body img, .frame-body .shot {
   width: 100%;
   height: 100%;
@@ -1958,3 +1959,5 @@ details[open] .faq-plus::before { transform: rotate(180deg); }
 .legal a { color: var(--ink); }
 .legal-back { margin-top: 36px; }
 section[id] { scroll-margin-top: 84px; }
+.footer-legal { flex-basis: 100%; max-width: none; margin-top: 4px; }
+.footer-legal a { color: var(--ink-70); }
